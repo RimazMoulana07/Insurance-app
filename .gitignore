@@ -1,0 +1,24 @@
+# Common
+.env
+.DS_Store
+
+# Backend
+target/
+*.class
+.mvn/
+mvnw
+mvnw.cmd
+.settings/
+.project
+.classpath
+.factorypath
+
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vscode/
+
+# Docker
+.docker/

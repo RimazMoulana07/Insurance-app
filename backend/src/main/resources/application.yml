@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: insurance-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/insurance_db
+    username: admin
+    password: password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/insurance-realm
+          jwk-set-uri: http://localhost:8080/realms/insurance-realm/protocol/openid-connect/certs
+
+server:
+  port: 8081
+  error:
+    include-message: always
+
+logging:
+  level:
+    org.springframework.security: DEBUG
