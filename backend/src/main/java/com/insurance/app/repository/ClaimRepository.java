@@ -10,4 +10,8 @@ public interface ClaimRepository extends JpaRepository<Claim, Long> {
     List<Claim> findByClaimantKeycloakId(String keycloakId);
 
     List<Claim> findByStatus(String status);
+
+    long countByClaimantKeycloakId(String keycloakId);
+
+    long countByClaimantKeycloakIdAndStatus(String keycloakId, String status);
 }

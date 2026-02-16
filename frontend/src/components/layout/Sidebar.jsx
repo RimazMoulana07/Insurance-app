@@ -1,25 +1,23 @@
-import React, { useState } from 'react';
 import {
     BarChart3,
     ShieldCheck,
     FileText,
     Users,
-    Settings,
+    User,
     LogOut,
     ChevronLeft,
     ChevronRight,
     Menu
 } from 'lucide-react';
-import { doLogout, getUserInfo } from '../../lib/keycloak';
-import { cn } from '../../lib/utils';
 
 const navItems = [
     { icon: BarChart3, label: 'Dashboard', id: 'dashboard' },
     { icon: ShieldCheck, label: 'Policies', id: 'policies' },
     { icon: FileText, label: 'Claims', id: 'claims' },
     { icon: Users, label: 'Customers', id: 'customers' },
-    { icon: Settings, label: 'Settings', id: 'settings' },
+    { icon: User, label: 'Profile', id: 'profile' },
 ];
+
 
 export default function Sidebar({ activeTab, setActiveTab }) {
     const [isCollapsed, setIsCollapsed] = useState(false);

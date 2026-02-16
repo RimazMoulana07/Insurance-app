@@ -16,7 +16,8 @@ function App() {
 
       <main className="flex-1 overflow-y-auto w-full relative">
         {/* Header */}
-        <header className="h-20 flex items-center justify-between px-10 bg-white/60 backdrop-blur-xl sticky top-0 z-40 border-b border-border/50">
+        <header className="h-20 flex items-center justify-between px-10 glass sticky top-0 z-40 border-b border-border/50 shadow-premium">
+
           <div className="flex-1 max-w-xl">
             <div className="relative group">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted group-focus-within:text-accent transition-colors" />
@@ -37,9 +38,12 @@ function App() {
                 <p className="text-xs font-bold text-primary">Insurance Admin</p>
                 <p className="text-[10px] text-muted font-bold uppercase tracking-widest">Portal Access</p>
               </div>
-              <div className="w-11 h-11 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center font-black text-accent shadow-inner">
+              <button
+                onClick={() => setActiveTab('profile')}
+                className="w-11 h-11 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center font-black text-accent shadow-inner hover:scale-105 transition-all active:scale-95"
+              >
                 AD
-              </div>
+              </button>
             </div>
           </div>
         </header>
@@ -57,18 +61,19 @@ function App() {
               {activeTab === 'dashboard' ? <DashboardPage /> :
                 activeTab === 'policies' ? <PoliciesPage /> :
                   activeTab === 'claims' ? <ClaimsPage /> :
-                    activeTab === 'customers' ? <CustomersPage /> : (
-                      <div className="py-20 text-center bg-white rounded-[40px] border border-border shadow-sm">
-                        <div className="w-24 h-24 bg-muted/5 rounded-full flex items-center justify-center mx-auto mb-8">
-                          <ShieldCheck className="w-12 h-12 text-muted/40" />
+                    activeTab === 'customers' ? <CustomersPage /> :
+                      activeTab === 'profile' ? <ProfilePage /> : (
+                        <div className="py-20 text-center bg-white rounded-[40px] border border-border shadow-sm">
+                          <div className="w-24 h-24 bg-muted/5 rounded-full flex items-center justify-center mx-auto mb-8">
+                            <ShieldCheck className="w-12 h-12 text-muted/40" />
+                          </div>
+                          <h2 className="text-3xl font-black text-primary">{activeTab.charAt(0).toUpperCase() + activeTab.slice(1)}</h2>
+                          <p className="text-muted mt-3 font-medium text-lg">Detailed module implementation coming soon.</p>
+                          <button className="mt-8 bg-accent text-white px-8 py-3 rounded-2xl font-bold shadow-lg shadow-accent/20 hover:scale-105 transition-all">
+                            Back to Dashboard
+                          </button>
                         </div>
-                        <h2 className="text-3xl font-black text-primary">{activeTab.charAt(0).toUpperCase() + activeTab.slice(1)}</h2>
-                        <p className="text-muted mt-3 font-medium text-lg">Detailed module implementation coming soon.</p>
-                        <button className="mt-8 bg-accent text-white px-8 py-3 rounded-2xl font-bold shadow-lg shadow-accent/20 hover:scale-105 transition-all">
-                          Back to Dashboard
-                        </button>
-                      </div>
-                    )}
+                      )}
             </motion.div>
           </AnimatePresence>
         </div>
